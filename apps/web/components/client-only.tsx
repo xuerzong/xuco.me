@@ -13,7 +13,7 @@ export const ClientOnly: React.FC<React.PropsWithChildren<ClientOnlyProps>> = ({
   }, [])
 
   if (!mounted) {
-    return <>{children}</>
+    return null
   }
 
   return <>{children}</>

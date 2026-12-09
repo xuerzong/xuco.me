@@ -1,7 +1,7 @@
-import Container from 'components/ui/container'
+import { Container } from 'components/Container'
 
 const PagesLayout: React.FC<React.PropsWithChildren> = ({ children }) => {
-  return <Container className="mdx max-w-2xl pb-20">{children}</Container>
+  return <Container className="mdx">{children}</Container>
 }
 
 export default PagesLayout

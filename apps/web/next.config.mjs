@@ -10,12 +10,18 @@ const nextConfig = {
   images: { unoptimized: true },
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'mdx'],
   turbopack: { root: path.resolve(__dirname, '..', '..') },
+  experimental: {
+    agentUpgrade: false,
+  },
+  agentRules: false,
 }
 
 const withMDX = createMDX({
   options: {
     remarkPlugins: ['remark-gfm'],
-    rehypePlugins: ['rehype-prism-plus'],
+    rehypePlugins: [
+      ['@shikijs/rehype', { themes: { light: 'github-light', dark: 'github-dark' } }],
+    ],
   },
 })
 

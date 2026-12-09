@@ -1,7 +1,6 @@
 interface TagProps {
   color: 'green' | 'red'
 }
-import { cn } from 'libs/utils/cn'
 
 export const Tag: React.FC<React.PropsWithChildren<TagProps>> = ({ color, ...restProps }) => {
   return (

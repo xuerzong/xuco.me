@@ -1,0 +1,16 @@
+.ThemeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--border-radius);
+  border: none;
+  outline: none;
+  font-size: 0;
+  cursor: pointer;
+  svg {
+    height: 1.25rem;
+    width: 1.25rem;
+  }
+}

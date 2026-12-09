@@ -1,4 +1,4 @@
-import { createMetadata } from 'libs/metadata'
+import { createMetadata } from 'lib/metadata'
 
 export const metadata = createMetadata({
   title: '流式输出的 Markdown 渲染优化',
@@ -108,6 +108,7 @@ $$E=mc^2$$
 ````markdown
 ```ts
 function sum(a: number, b: number) {
+```
 ````
 
 这时候代码块还没有闭合。对于常规 Markdown 渲染器来说，这往往意味着：

@@ -1,5 +1,5 @@
 import CONFIG from 'constants/config'
-import { getAllContents, getMetadata } from 'libs/content'
+import { getAllContents, getMetadata } from 'lib/content'
 
 export const dynamic = 'force-static'
 

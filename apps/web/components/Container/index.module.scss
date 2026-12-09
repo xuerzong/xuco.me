@@ -1,0 +1,15 @@
+.Container {
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+
+  &.Sm {
+    max-width: 48rem;
+  }
+}
+
+@media (max-width: 60rem) {
+  .Container {
+    padding-inline: 1rem;
+  }
+}

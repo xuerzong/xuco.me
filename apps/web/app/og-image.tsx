@@ -1,12 +1,29 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { ImageResponse } from 'next/og'
 import CONFIG from 'constants/config'
-import { theme } from 'constants/theme'
+import { themeColors } from 'lib/color'
 
 type OgImageOptions = {
   title: string
   description?: string
   eyebrow?: string
 }
+
+const ogFonts = [
+  {
+    name: 'DM Sans',
+    data: readFileSync(join(process.cwd(), 'assets/fonts/DMSans-Regular.woff')),
+    weight: 400 as const,
+    style: 'normal' as const,
+  },
+  {
+    name: 'DM Sans',
+    data: readFileSync(join(process.cwd(), 'assets/fonts/DMSans-Bold.woff')),
+    weight: 700 as const,
+    style: 'normal' as const,
+  },
+]
 
 export const ogImageSize = {
   width: 1200,
@@ -24,9 +41,9 @@ export const createOgImage = ({ title, description, eyebrow }: OgImageOptions) =
           height: '100%',
           width: '100%',
           padding: '56px',
-          background: `linear-gradient(135deg, ${theme.background} 0%, #14161d 100%)`,
-          color: theme.foreground,
-          fontFamily: 'Geist, Geist Sans, Arial, sans-serif',
+          background: `linear-gradient(135deg, ${themeColors.neutral[900]} 0%, #14161d 100%)`,
+          color: themeColors.neutral[100],
+          fontFamily: 'DM Sans, sans-serif',
           position: 'relative',
         }}
       >
@@ -34,7 +51,7 @@ export const createOgImage = ({ title, description, eyebrow }: OgImageOptions) =
           style={{
             position: 'absolute',
             inset: '32px',
-            border: `1px solid ${theme.border}`,
+            border: `1px solid ${themeColors.neutral[200]}`,
             borderRadius: '32px',
             opacity: 0.65,
           }}
@@ -47,7 +64,7 @@ export const createOgImage = ({ title, description, eyebrow }: OgImageOptions) =
             width: '100%',
             height: '100%',
             borderRadius: '28px',
-            border: `2px solid ${theme.border}`,
+            border: `2px solid ${themeColors.neutral[200]}`,
             background: 'rgba(16, 18, 24, 0.78)',
             padding: '40px',
           }}
@@ -66,7 +83,7 @@ export const createOgImage = ({ title, description, eyebrow }: OgImageOptions) =
                 alignItems: 'center',
                 gap: '14px',
                 fontSize: 18,
-                color: theme.accent,
+                color: themeColors.primary[500],
                 textTransform: 'uppercase',
                 letterSpacing: '0.18em',
               }}
@@ -76,13 +93,13 @@ export const createOgImage = ({ title, description, eyebrow }: OgImageOptions) =
                   width: 12,
                   height: 12,
                   borderRadius: 9999,
-                  background: theme.primary,
+                  background: themeColors.primary[500],
                   display: 'flex',
                 }}
               />
               <div style={{ display: 'flex' }}>{eyebrow || 'xuco.me'}</div>
             </div>
-            <div style={{ display: 'flex', fontSize: 18, color: theme.accent }}>
+            <div style={{ display: 'flex', fontSize: 18, color: themeColors.primary[500] }}>
               {CONFIG.WEB_AUTHOR}
             </div>
           </div>
@@ -107,7 +124,7 @@ export const createOgImage = ({ title, description, eyebrow }: OgImageOptions) =
                   maxWidth: '88%',
                   fontSize: 32,
                   lineHeight: 1.45,
-                  color: theme.accent,
+                  color: themeColors.primary[500],
                 }}
               >
                 {description}
@@ -122,16 +139,16 @@ export const createOgImage = ({ title, description, eyebrow }: OgImageOptions) =
               justifyContent: 'space-between',
               gap: '24px',
               fontSize: 24,
-              color: theme.accent,
+              color: themeColors.primary[500],
             }}
           >
-            <div style={{ display: 'flex', color: theme.success }}>
+            <div style={{ display: 'flex', color: themeColors.green[500] }}>
               {CONFIG.SITE_URL.replace(/^https?:\/\//, '')}
             </div>
           </div>
         </div>
       </div>
     ),
-    ogImageSize
+    { ...ogImageSize, fonts: ogFonts }
   )
 }

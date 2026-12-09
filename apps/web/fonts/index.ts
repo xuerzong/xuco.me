@@ -1,21 +1,16 @@
-import { Geist, Geist_Mono, Roboto } from 'next/font/google'
+import { Geist, JetBrains_Mono, Roboto, DM_Sans } from 'next/font/google'
 
-const GeistFont = Geist({
+const DMSansFont = DM_Sans({
   subsets: ['latin'],
   weight: ['400', '700'],
 })
 
-const GeistMonoFont = Geist_Mono({
+const JetBrainsMonoFont = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '700'],
   variable: '--font-mono',
 })
 
-const RobotoFont = Roboto({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-})
-
-const fonts = { GeistMonoFont, GeistFont, RobotoFont }
+const fonts = { JetBrainsMonoFont, DMSansFont }
 
 export default fonts

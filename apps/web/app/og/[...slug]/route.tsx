@@ -1,5 +1,5 @@
 import CONFIG from 'constants/config'
-import { getAllContents, getMetadata } from 'libs/content'
+import { getAllContents, getMetadata } from 'lib/content'
 import { createOgImage } from 'app/og-image'
 
 export const dynamic = 'force-static'

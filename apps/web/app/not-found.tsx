@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import Container from 'components/ui/container'
+import { Container } from 'components/Container'
+import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Not Found',
@@ -8,12 +9,36 @@ export const metadata: Metadata = {
 
 const NotFound = () => {
   return (
-    <Container className="flex flex-col items-center justify-center min-h-screen">
-      <h1>页面找不到了...</h1>
-      <div className="my-16">
-        <a href="/" className="py-2 px-4 text-sm bg-primary text-primary-foreground rounded">
+    <Container
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        minHeight: '320px',
+      }}
+    >
+      <h1
+        style={{
+          fontSize: '1.25rem',
+          marginBottom: '1rem',
+        }}
+      >
+        页面找不到了...
+      </h1>
+      <div>
+        <Link
+          href="/"
+          style={{
+            backgroundColor: `rgba(var(--color-primary-600))`,
+            color: 'white',
+            textDecoration: 'none',
+            padding: '.5rem 1rem',
+            borderRadius: 'var(--border-radius)',
+          }}
+        >
           返回首页
-        </a>
+        </Link>
       </div>
     </Container>
   )

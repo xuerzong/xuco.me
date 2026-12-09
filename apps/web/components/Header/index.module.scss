@@ -1,0 +1,27 @@
+.Header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(var(--background-rgb) / 0.5);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+}
+
+.HeaderWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height, 4rem);
+}
+
+.Title {
+  text-decoration: none;
+  color: currentColor;
+  h1 {
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 1rem;
+  }
+}

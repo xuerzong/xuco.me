@@ -6,7 +6,6 @@
 
 - [NextJS](https://nextjs.org/)
 - [Typescript](https://www.typescriptlang.org/)
-- [Tailwindcss](https://tailwindcss.com/)
 - [RadixUI](https://www.radix-ui.com/)
 - [MDX](https://mdxjs.com/)
 

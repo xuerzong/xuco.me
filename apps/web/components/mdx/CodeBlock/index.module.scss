@@ -1,0 +1,49 @@
+.CodeBlock {
+  position: relative;
+  margin: 1rem 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  overflow: clip;
+  code {
+    line-height: 1.5;
+  }
+
+  pre {
+    width: 100%;
+    overflow-x: auto;
+    padding: 1rem;
+    margin: 0;
+  }
+}
+
+.CopyButton {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--border-radius);
+  outline: none;
+  border: none;
+  cursor: pointer;
+
+  &.Success {
+    color: rgba(var(--color-green-500));
+  }
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+.CopyButtonTipContent {
+  font-size: 0.875rem;
+  color: white;
+  background-color: rgba(0 0 0 / 0.75);
+  border-radius: 0.25rem;
+  padding: 0.25rem 0.5rem;
+}

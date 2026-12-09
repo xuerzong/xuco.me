@@ -1,8 +1,60 @@
-@import url('./tailwind.css');
-@import url('./prisma.css');
-
 html,
 body {
   overscroll-behavior: none;
   font-size: 14px;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --border-radius: 6px;
+  --header-height: 4rem;
+  --border-color: rgba(var(--color-neutral-200));
+  --background-rgb: var(--color-neutral-50);
+  --background-color: rgba(var(--color-neutral-50));
+}
+
+.dark:root {
+  --border-color: rgba(var(--color-neutral-800));
+  --background-rgb: var(--color-neutral-950);
+  --background-color: rgba(var(--color-neutral-950));
+}
+
+#wrapper {
+  padding-top: var(--header-height);
+}
+
+.mdx {
+  line-height: 1.5;
+  h1 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+  h2 {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+  ul {
+    padding-left: 1rem;
+    li {
+      margin: 0.5rem 0;
+    }
+  }
+  code {
+    font-family: var(--font-mono);
+  }
+}
+
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
 }

@@ -1,4 +1,4 @@
-import { createMetadata } from 'libs/metadata'
+import { createMetadata } from 'lib/metadata'
 
 export const metadata = createMetadata({
   title: '使用 AI SDK 创建 「知识库」',
@@ -8,7 +8,7 @@ export const metadata = createMetadata({
 
 <h1 className="text-2xl font-bold mb-6">使用 AI SDK 创建 「知识库」</h1>
 
-![知识库（RAG）](/images/rag-example/rag-workflow.png) 
+![知识库（RAG）](/images/rag-example/rag-workflow.png)
 
 今天分享一个用纯 Node.js 实现知识库（RAG）的最简方案。
 
@@ -18,7 +18,6 @@ RAG 的核心思路其实并不复杂：
 - 将这些分块通过大模型解析成向量（embedding）并储存在向量数据库中；
 - 当用户输入一个查询时，同样将查询进行向量化处理，通过向量数据库检索高度相关的知识片段；
 - 最后将这些片段整合到发送给大模型的上下文中，提升回答的精准度和相关性。
-
 
 ## 开始
 
@@ -242,7 +241,7 @@ export const chatWithKnowledge = async (question: string) => {
   const contextText = results.map((item) => `- ${item.title}: ${item.content}`).join('\n')
 
   const result = await generateText({
-    model: aiproxy('deepseek/deepseek-chat'), 
+    model: aiproxy('deepseek/deepseek-chat'),
     system: `你是一个有用的助手。请优先根据知识库内容回答问题；如果知识库里没有相关信息，就明确告诉用户你不知道。\n\n知识库上下文：\n${contextText}`,
     prompt: question,
   })

@@ -1,0 +1,36 @@
+.Footer {
+  margin-top: 2rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.FooterWrapper {
+  padding: 2rem 1rem;
+}
+
+.FooterLinks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.FooterLinkList {
+  padding: 0;
+  margin: 0;
+}
+
+.FooterLinkItem {
+  padding: 0.5rem 0;
+  cursor: pointer;
+  list-style: none;
+  a {
+    text-decoration: none;
+    color: currentColor;
+  }
+}
+
+.FooterBanner {
+  display: inline-flex;
+  align-items: center;
+  font-weight: bold;
+  font-size: 0.875rem;
+  margin-top: 2rem;
+}
