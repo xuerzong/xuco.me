@@ -1,0 +1,34 @@
+.Table {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  th,
+  td,
+  tr {
+    border-color: var(--border-color);
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  thead tr {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  th {
+    text-align: left;
+    padding: 0.5rem 1.5rem;
+    &:first-child {
+      width: 200px;
+      max-width: 200px;
+    }
+  }
+
+  td {
+    padding: 0.5rem 1.5rem;
+    &:first-child {
+      width: 200px;
+      max-width: 200px;
+    }
+  }
+}

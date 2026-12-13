@@ -1,6 +1,6 @@
 import type { MDXComponents } from 'mdx/types'
 import Image from 'next/image'
-import Table from 'components/mdx/table'
+import { Table } from 'components/mdx/Table'
 import { Link } from 'components/mdx/ALink'
 import { CodeBlock } from 'components/mdx/CodeBlock'
 import { Tag } from 'components/mdx/tag'
@@ -12,9 +12,6 @@ const components = {
   pre: CodeBlock,
   Image,
   table: Table,
-  tr: Table.Tr,
-  th: Table.Th,
-  td: Table.Td,
   Tag,
   IconLink,
   Flex,
